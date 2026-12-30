@@ -10,15 +10,71 @@
 #heading{min-width:210px}#heading small{display:block}#info{max-height:72vh}#info table td{vertical-align:top}#info td:first-child{white-space:nowrap;padding-right:10px}#info td:last-child{text-align:left}#info .warning{background:#f4f0e7;border-radius:10px;padding:10px;color:#635f54}#info a{color:#304c45}#error{z-index:9}#toolbar{max-width:100%}#back{display:inline-flex;align-items:center;color:#526a62;text-decoration:none;font-size:11px;margin-top:7px}#back:hover{text-decoration:underline}#checkDoors,#checkPanel{display:none!important}#help{max-width:305px}#heading h1{line-height:1.25}#heading small{line-height:1.35}#views button,#views select{min-height:36px}
 @media(max-width:650px){#top{left:8px;right:8px;gap:5px}#heading{padding:8px 11px}#heading h1{font-size:14px}#back{margin-top:3px;font-size:10px}#toolbar{width:auto}#toolbar button{font-size:11px;padding:8px 7px}#help{max-width:none}#bottom{bottom:max(9px,env(safe-area-inset-bottom));}#info{top:135px;max-height:60vh}#move{bottom:132px;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px)}#zoom{bottom:132px}}
 .heading-links{display:flex;gap:12px;align-items:center}.listing-link{font-size:11px;color:#304c45;text-decoration:none;margin-top:7px;font-weight:700}.listing-link:hover{text-decoration:underline}#heading h1{font-size:clamp(13px,2.1vw,17px)}@media(max-width:650px){.listing-link{margin-top:3px;font-size:10px}}
+
+/* v9: centered mobile panels, individually outlined controls, native room picker. */
+#toolbar{gap:5px;padding:6px;align-items:stretch}
+#toolbar button{border:1px solid #dce3df;background:#f8faf8;border-radius:9px;min-height:36px;min-width:0;text-align:center}
+#toolbar button:hover{background:#e7eeea;border-color:#b8cbc2}
+#toolbar button.active{background:#304c45;border-color:#304c45;color:#fff}
+#toolbar #full{font-size:15px;line-height:1}
+#views{align-items:stretch;gap:5px}
+#views #reset{border:1px solid #dce3df;background:#f8faf8;border-radius:9px}
+#views #reset:hover{background:#e7eeea}
+#roomPick{position:relative;display:flex;align-items:center;justify-content:center;min-width:152px;min-height:36px;max-width:210px;padding:7px 23px;border:1px solid #dce3df;border-radius:9px;background:#e8ede9;color:#304c45;font-size:13px;font-weight:650;text-align:center;cursor:pointer}
+#roomPick:focus-within{outline:2px solid #38746b;outline-offset:1px}
+#roomPick::after{content:"";position:absolute;right:12px;top:50%;width:7px;height:7px;border-right:1.7px solid #49635a;border-bottom:1.7px solid #49635a;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#roomSelectText{display:block;min-width:0;width:100%;text-align:center;line-height:1.2;overflow-wrap:anywhere;pointer-events:none}
+#roomPick #roomSelect{position:absolute;inset:0;width:100%;height:100%;max-width:none;min-height:0;opacity:0;cursor:pointer;font-size:16px;padding:0;margin:0}
+#joystick{display:block;position:absolute;z-index:3;left:max(16px,calc(env(safe-area-inset-left) + 12px));bottom:max(116px,calc(env(safe-area-inset-bottom) + 107px));width:118px;height:118px;box-sizing:border-box;border:1.5px solid #ffffffd9;border-radius:50%;background:rgba(246,249,246,.54);box-shadow:0 2px 18px #1b322c26,inset 0 0 0 3px #ffffff38;backdrop-filter:blur(5px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#joystick[hidden]{display:none!important}
+#joystick::before{content:"";position:absolute;inset:15px;border:1px solid #536b6052;border-radius:50%;pointer-events:none}
+#joystick .stick{position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(145deg,#fff,#dfe9e3);border:1px solid #ffffffed;box-shadow:0 2px 8px #18332c52;pointer-events:none;will-change:transform}
+#joystick.engaged{background:#edfaf0a8;box-shadow:0 2px 18px #1b322c35,inset 0 0 0 3px #ffffff55}
+#joystick.engaged .stick{background:#304c45;border-color:#49695e}
+@media(max-width:650px),(pointer:coarse){
+ #top{align-items:center;justify-content:center;flex-direction:column;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));gap:5px}
+ #heading{width:min(100%,440px);min-width:0;max-width:440px;text-align:center;padding:9px 12px}
+ #heading h1{font-size:clamp(13px,3.75vw,16px);line-height:1.25;margin:0 0 3px;text-align:center}
+ #heading small{display:block;text-align:center}
+ .heading-links{justify-content:center;gap:15px}
+ #toolbar{width:min(100%,440px);max-width:440px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:5px;justify-content:center}
+ #toolbar button{grid-column:span 2;min-height:33px;padding:6px 2px;font-size:clamp(10px,2.7vw,12px);white-space:nowrap}
+ #toolbar #orbit,#toolbar #walk{grid-column:span 5;min-height:37px;font-size:13px;padding:8px 4px}
+ #toolbar #full{font-size:16px}
+ #bottom{align-items:center;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));gap:5px}
+ #help{width:min(100%,440px);max-width:440px;text-align:center;padding:7px 10px;line-height:1.45}
+ #views{display:grid;grid-template-columns:minmax(92px,.78fr) minmax(0,1.22fr);width:min(100%,440px);max-width:440px;padding:5px;gap:5px;justify-content:center}
+ #roomPick{min-width:0;max-width:none;font-size:12px;min-height:36px}
+ #views #reset{min-height:36px;width:100%}
+ #info,#checkPanel{top:169px}
+ #move{bottom:max(122px,calc(env(safe-area-inset-bottom) + 113px))}
+ #zoom{bottom:max(116px,calc(env(safe-area-inset-bottom) + 107px))}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #joystick{bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px));width:108px;height:108px}
+ #top{flex-direction:row;justify-content:center;align-items:flex-start;gap:6px}
+ #heading{width:min(37%,280px);min-width:0;padding:8px 10px}
+ #heading h1{font-size:13px}
+ #heading small{display:block}
+ #toolbar{width:min(60%,440px);max-width:440px}
+ #toolbar button{min-height:29px;padding:4px 2px;font-size:10px}
+ #toolbar #orbit,#toolbar #walk{min-height:30px;font-size:12px;padding:4px}
+ #help{display:none}
+ #bottom{flex-direction:row;justify-content:center;align-items:flex-end}
+ #views{width:min(100%,340px)}
+ #move,#zoom{bottom:max(64px,calc(env(safe-area-inset-bottom) + 55px))}
+ #info,#checkPanel{top:89px}
+}
 </style></head><body>
 <canvas id="scene" aria-label="회전 가능한 3D 주택 모형" tabindex="0"></canvas><div id="labels"></div><div id="aimDot" aria-hidden="true"></div>
-<div id="top"><div id="heading" class="panel"><h1>신현동 동심포레스트타운 316동</h1><small>방 3개 · 욕실 2개 · 빈집 구조</small><div class="heading-links"><a id="back" href="index.html">← 집 선택</a><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 ↗</a></div></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 회전</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면">⛶</button></div></div>
+<div id="top"><div id="heading" class="panel"><h1>신현동 동심포레스트타운 316동</h1><small>방 3개 · 욕실 2개 · 빈집 구조</small><div class="heading-links"><a id="back" href="index.html">← 집 선택</a><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 ↗</a></div></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 회전</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면" aria-label="전체 화면">⛶</button></div></div>
 <div id="info" class="panel"><h2>모델 정보</h2><table><tr><td>매물 면적</td><td>전용 52.74㎡ · 공급 58.41㎡</td></tr><tr><td>구성</td><td>현관, 거실, 주방, 방 3개, 욕실 2개, 다용도실, 수납공간</td></tr><tr><td>현관</td><td>체커보드 타일·검은 문턱·내부 선반과 서랍이 있는 신발장·줄무늬 3연동 중문</td></tr><tr><td>주방</td><td>ㄱ자 싱크대·3단 서랍·후드·가로 유리 상부장·회색 벽 타일</td></tr><tr><td>거실</td><td>우드마루·대형 미닫이창·난간·아트월·우물형 천장</td></tr><tr><td>방 2</td><td>양쪽 양개형 붙박이장 (왼쪽 4문·거울 1문, 오른쪽 6문) 및 창문</td></tr><tr><td>공용 욕실</td><td>벽걸이 세면대·모자이크 타일·골드 포인트 샤워 파티션·유리 선반</td></tr><tr><td>안방</td><td>별도 수납공간·반투명 욕실문·비데·상부 수납장</td></tr><tr><td>다용도실</td><td>확장형 공간·보일러 배관·건조대·배수구</td></tr><tr><td>모델 바닥 면적</td><td>약 52.7㎡ (다용도실·벽체 제외 가정)</td></tr><tr><td>주방 추정</td><td>ㄱ자 약 6.9㎡ · 뒤 조리대 쪽 폭 약 1.56m (벽 중심 기준)</td></tr><tr><td>수납공간 추정</td><td>약 1.3㎡ · 벽 중심 약 0.97 × 1.52m</td></tr><tr><td>방 추정 면적</td><td>방 1 약 6.5㎡ · 방 2 약 7.6㎡ · 안방 약 8.4㎡ (붙박이장 포함)</td></tr></table><p class="warning"><b>실측 전 추정 모델</b><br>네이버 매물의 전용 52.74㎡·공급 58.41㎡ 및 내부 사진, 제공된 영상으로 비율을 보정했습니다. 개별 실측 치수가 공개되어 있지 않아 벽 위치, 개별 치수, 층고 및 개구부는 추정값입니다. 다용도실을 전용면적 외 서비스 공간으로 가정해 보정했으며 실제 전용면적 산정 방식은 확인되지 않았습니다. 가구 구입·시공 판단 전 실측이 필요합니다.</p><p><a href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 보기</a> · <a href="video-home-floorplan.svg" target="_blank" rel="noopener">2D 도면 보기</a></p></div>
 <div id="checkPanel"><button id="checkClose">닫기</button><div id="checkSummary"></div><div id="checkList"></div><button id="checkAll">전체</button></div>
 <div id="move"><button data-m="f" aria-label="앞으로">↑</button><button data-m="l" aria-label="왼쪽">←</button><button data-m="b" aria-label="뒤로">↓</button><button data-m="r" aria-label="오른쪽">→</button></div>
+<div id="joystick" role="group" aria-label="이동 조이스틱" hidden><div id="stick" class="stick" aria-hidden="true"></div></div>
 <div id="doorCtl" class="panel"><button id="doorToggle" aria-label="문 열기">문 열기</button><div id="doorNotice" role="status">문짝 범위에서 한 걸음 물러나세요.</div></div>
 <div id="zoom" class="panel"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button></div>
-<div id="bottom"><div id="help" class="panel"><b>3D 회전</b><br>드래그: 회전 · 방향 버튼: 이동 · 휠/두 손가락: 확대·축소</div><div id="views" class="panel"><button data-v="top">평면 보기</button><button id="reset">전체 조망</button><select id="roomSelect" aria-label="공간 이동"><option value="">공간 이동 ▾</option><option value="entry">현관</option><option value="shoe">현관 신발장 내부</option><option value="hall">현관 복도</option><option value="living">거실</option><option value="kitchen">주방</option><option value="utility">다용도실</option><option value="first">방 1</option><option value="second">방 2 · 붙박이장</option><option value="main">안방</option><option value="bath1">공용 욕실</option><option value="storage">안방 수납공간</option><option value="bath2">안방 욕실</option></select></div></div>
+<div id="bottom"><div id="help" class="panel"><b>3D 회전</b><br>드래그: 회전 · 방향 버튼: 이동 · 휠/두 손가락: 확대·축소</div><div id="views" class="panel"><button id="reset">전체 조망</button><div id="roomPick"><span id="roomSelectText" aria-hidden="true">공간 이동</span><select id="roomSelect" aria-label="공간 이동"><option value="">공간 이동</option><option value="entry">현관</option><option value="shoe">현관 신발장 내부</option><option value="hall">현관 복도</option><option value="living">거실</option><option value="kitchen">주방</option><option value="utility">다용도실</option><option value="first">방 1</option><option value="second">방 2 · 붙박이장</option><option value="main">안방</option><option value="bath1">공용 욕실</option><option value="storage">안방 수납공간</option><option value="bath2">안방 욕실</option></select></div></div></div>
 <div id="error" class="panel">이 브라우저에서 3D 렌더러를 시작할 수 없습니다.</div>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id), canvas=$('scene');const gl=canvas.getContext('webgl',{alpha:false,antialias:true,preserveDrawingBuffer:false});const ctx=gl?null:canvas.getContext('2d');if(!gl&&!ctx){$('error').style.display='block';return;}
@@ -598,7 +654,7 @@ function normalize(a){let l=Math.hypot(...a)||1;return a.map(v=>v/l);}function c
 const DEFAULT_ORBIT={theta:-Math.PI/2,phi:1.565,dist:15.55,target:[(X(0)+X(8.95))/2,.30,(Z(-.30)+Z(7.35))/2],fullWalls:true};
 // Maintain a constant world-space eye level when crossing the entry sill.
 const WALK_EYE_Y=1.57;
-let mode='orbit',theta=DEFAULT_ORBIT.theta,phi=DEFAULT_ORBIT.phi,dist=DEFAULT_ORBIT.dist,target=[...DEFAULT_ORBIT.target],pos=[X(.58),WALK_EYE_Y,Z(3.82)],yaw=Math.PI/2,pitch=-.10,targetYaw=yaw,targetPitch=pitch,velF=0,velS=0,fov=74,showLabels=false,showRooms=true,dirty=true,last=0,keys=new Set(),held=new Set(),isCoarse=matchMedia('(pointer: coarse)').matches;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const angleLerp=(a,b,t)=>{let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t;};
+let mode='orbit',theta=DEFAULT_ORBIT.theta,phi=DEFAULT_ORBIT.phi,dist=DEFAULT_ORBIT.dist,target=[...DEFAULT_ORBIT.target],pos=[X(.58),WALK_EYE_Y,Z(3.82)],yaw=Math.PI/2,pitch=-.10,targetYaw=yaw,targetPitch=pitch,velF=0,velS=0,joystickF=0,joystickS=0,fov=74,showLabels=false,showRooms=true,dirty=true,last=0,keys=new Set(),held=new Set(),isCoarse=matchMedia('(pointer: coarse)').matches||(typeof navigator!=='undefined'&&navigator.maxTouchPoints>0&&matchMedia('(any-pointer: coarse)').matches);const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const angleLerp=(a,b,t)=>{let d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*t;};
 for(let [n,d,p,type] of labels){let el=document.createElement('div');el.className='tag '+(type==='room'?'room':'');el.textContent=n;if(d){let sub=document.createElement('small');sub.textContent=d;el.append(sub);}$('labels').append(el);}
 function viewFov(){if(mode==='orbit')return 42;let aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);return aspect<1?Math.min(116,Math.max(fov,2*Math.atan(Math.tan(fov*Math.PI/360)/Math.max(.5,aspect))*180/Math.PI)):fov;}
 function camera(){if(mode==='orbit'){let dd=dist*Math.max(1,.93/(canvas.clientWidth/canvas.clientHeight));let e=[target[0]+dd*Math.cos(phi)*Math.sin(theta),target[1]+dd*Math.sin(phi),target[2]+dd*Math.cos(phi)*Math.cos(theta)];return [e,target];}return [pos,[pos[0]+Math.sin(yaw)*Math.cos(pitch),pos[1]+Math.sin(pitch),pos[2]-Math.cos(yaw)*Math.cos(pitch)]];}
@@ -710,10 +766,12 @@ function draw(){let dpr=gl?Math.min(window.devicePixelRatio||1,1.8):Math.min(1,9
 function valid(x,z){let r=PLAYER_RADIUS;if(!floors.some(([a,b,c,d])=>x>=a-.001&&x<=b+.001&&z>=c-.001&&z<=d+.001))return false;if(obstacles.some(([a,b,c,d])=>x>a-r&&x<b+r&&z>c-r&&z<d+r))return false;return !doorDefs.some((_,i)=>doorHits(i,x,z));}
 function eyeY(){return WALK_EYE_Y;}
 function moveSafely(dx,dz){let n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.025));dx/=n;dz/=n;let moved=false;for(let j=0;j<n;j++){if(dx&&valid(pos[0]+dx,pos[2])){pos[0]+=dx;moved=true;}if(dz&&valid(pos[0],pos[2]+dz)){pos[2]+=dz;moved=true;}}pos[1]=eyeY(pos[0],pos[2]);return moved;}
-function update(ms){let dt=Math.min(.05,(ms-last)/1000||0);last=ms;let mf=(keys.has('w')||keys.has('arrowup')||held.has('f')?1:0)-(keys.has('s')||keys.has('arrowdown')||held.has('b')?1:0),mside=(keys.has('d')||keys.has('arrowright')||held.has('r')?1:0)-(keys.has('a')||keys.has('arrowleft')||held.has('l')?1:0);if(mode==='walk'){yaw=angleLerp(yaw,targetYaw,Math.min(1,dt*12));pitch+=(targetPitch-pitch)*Math.min(1,dt*12);let accel=9.5,damping=8.5,maxSpeed=1.95;velF+=(mf*maxSpeed-velF)*Math.min(1,dt*accel);velS+=(mside*maxSpeed-velS)*Math.min(1,dt*accel);if(!mf)velF*=Math.max(0,1-dt*damping);if(!mside)velS*=Math.max(0,1-dt*damping);let moveMag=Math.hypot(velF,velS);if(moveMag>.001){let dx=(Math.sin(yaw)*velF+Math.cos(yaw)*velS)*dt,dz=(-Math.cos(yaw)*velF+Math.sin(yaw)*velS)*dt;if(!moveSafely(dx,dz)){velF*=.4;velS*=.4;}dirty=true;}if(Math.abs(targetPitch-pitch)>.0005||Math.abs(Math.atan2(Math.sin(targetYaw-yaw),Math.cos(targetYaw-yaw)))>.0005)dirty=true;}else{let speed=Math.max(.85,dist*.28);if(mf||mside){let fx=-Math.sin(theta),fz=-Math.cos(theta),rx=Math.cos(theta),rz=-Math.sin(theta);target[0]+=(fx*mf+rx*mside)*dt*speed;target[2]+=(fz*mf+rz*mside)*dt*speed;dirty=true;}}
+function update(ms){let dt=Math.min(.05,(ms-last)/1000||0);last=ms;let mf=(keys.has('w')||keys.has('arrowup')||held.has('f')?1:0)-(keys.has('s')||keys.has('arrowdown')||held.has('b')?1:0),mside=(keys.has('d')||keys.has('arrowright')||held.has('r')?1:0)-(keys.has('a')||keys.has('arrowleft')||held.has('l')?1:0);if(mode==='walk'){mf=clamp(mf+joystickF,-1,1);mside=clamp(mside+joystickS,-1,1);if(isCoarse){let m=Math.hypot(mf,mside);if(m>1){mf/=m;mside/=m;}}yaw=angleLerp(yaw,targetYaw,Math.min(1,dt*12));pitch+=(targetPitch-pitch)*Math.min(1,dt*12);let accel=9.5,damping=8.5,maxSpeed=1.95;velF+=(mf*maxSpeed-velF)*Math.min(1,dt*accel);velS+=(mside*maxSpeed-velS)*Math.min(1,dt*accel);if(!mf)velF*=Math.max(0,1-dt*damping);if(!mside)velS*=Math.max(0,1-dt*damping);let moveMag=Math.hypot(velF,velS);if(moveMag>.001){let dx=(Math.sin(yaw)*velF+Math.cos(yaw)*velS)*dt,dz=(-Math.cos(yaw)*velF+Math.sin(yaw)*velS)*dt;if(!moveSafely(dx,dz)){velF*=.4;velS*=.4;}dirty=true;}if(Math.abs(targetPitch-pitch)>.0005||Math.abs(Math.atan2(Math.sin(targetYaw-yaw),Math.cos(targetYaw-yaw)))>.0005)dirty=true;}else{let speed=Math.max(.85,dist*.28);if(mf||mside){let fx=-Math.sin(theta),fz=-Math.cos(theta),rx=Math.cos(theta),rz=-Math.sin(theta);target[0]+=(fx*mf+rx*mside)*dt*speed;target[2]+=(fz*mf+rz*mside)*dt*speed;dirty=true;}}
 refreshDoorUI();if(dirty)draw();requestAnimationFrame(update);}requestAnimationFrame(update);window.addEventListener('resize',()=>dirty=true);
-function setMode(m){clearMovementInput();mode=m;$('orbit').classList.toggle('active',m==='orbit');$('walk').classList.toggle('active',m==='walk');$('move').style.display='grid';$('help').innerHTML=m==='orbit'?'<b>3D 회전 + 이동</b><br>드래그: 회전 · WASD / 방향 버튼: 이동 · 휠 / 두 손가락: 확대·축소':'<b>집 안 걷기</b><br>'+(isCoarse?'터치 드래그: 시선 이동 · 방향 버튼: 이동 · 문 조준 후 버튼 터치':'마우스: 시선 이동 · WASD: 이동 · 문 조준 후 E: 열기/닫기 · ESC: 마우스 해제');if(m!=='walk'&&document.pointerLockElement===canvas)document.exitPointerLock?.();refreshDoorUI();dirty=true;}
-function reset(){shoeInterior=false;theta=DEFAULT_ORBIT.theta;phi=DEFAULT_ORBIT.phi;dist=DEFAULT_ORBIT.dist;target=[...DEFAULT_ORBIT.target];setWallMode(DEFAULT_ORBIT.fullWalls);fov=74;velF=velS=0;setMode('orbit');$('roomSelect').value='';refreshDoorUI();}function visit(key){const v=visits[key];if(!v)return;shoeInterior=key==='shoe';let [x,z,a]=v;pos=[X(x),WALK_EYE_Y,Z(z)];if(!valid(pos[0],pos[2])){let best=null;for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){let xx=pos[0]+i*.1,zz=pos[2]+j*.1;if(valid(xx,zz)&&(!best||i*i+j*j<best[0]))best=[i*i+j*j,xx,zz];}if(best)pos=[best[1],WALK_EYE_Y,best[2]];}pos[1]=eyeY(pos[0],pos[2]);yaw=targetYaw=a;pitch=targetPitch=key==='entry'?-.22:key==='storage'?-.39:key==='bath2'?-.28:-.08;velF=velS=0;fov=74;setMode('walk');$('roomSelect').value=key;refreshDoorUI();if(!isCoarse&&canvas.requestPointerLock){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}} $('orbit').onclick=reset;$('walk').onclick=()=>visit('entry');$('reset').onclick=reset;$('doorToggle').onclick=()=>toggleDoor(activeDoor);$('roomSelect').onchange=e=>visit(e.target.value);document.querySelector('[data-v=top]').onclick=reset;$('rooms').onclick=()=>{showRooms=!showRooms;$('rooms').classList.toggle('active',showRooms);dirty=true;};
+function syncMovementControls(){const analog=mode==='walk'&&isCoarse;$('move').style.display=analog?'none':'grid';$('joystick').hidden=!analog;}
+function setRoomSelection(key){const select=$('roomSelect');select.value=key;$('roomSelectText').textContent=select.options[select.selectedIndex]?.textContent||'공간 이동';}
+function setMode(m){clearMovementInput();mode=m;$('orbit').classList.toggle('active',m==='orbit');$('walk').classList.toggle('active',m==='walk');syncMovementControls();$('help').innerHTML=m==='orbit'?'<b>3D 회전 + 이동</b><br>드래그: 회전 · WASD / 방향 버튼: 이동 · 휠 / 두 손가락: 확대·축소':'<b>집 안 걷기</b><br>'+(isCoarse?'원형 조이스틱: 이동 · 화면 드래그: 시선 · 문 조준 후 버튼 터치':'마우스: 시선 이동 · WASD: 이동 · 문 조준 후 E: 열기/닫기 · ESC: 마우스 해제');if(m!=='walk'&&document.pointerLockElement===canvas)document.exitPointerLock?.();refreshDoorUI();dirty=true;}
+function reset(){shoeInterior=false;theta=DEFAULT_ORBIT.theta;phi=DEFAULT_ORBIT.phi;dist=DEFAULT_ORBIT.dist;target=[...DEFAULT_ORBIT.target];setWallMode(DEFAULT_ORBIT.fullWalls);fov=74;velF=velS=0;setMode('orbit');setRoomSelection('');refreshDoorUI();}function visit(key){const v=visits[key];if(!v)return;shoeInterior=key==='shoe';let [x,z,a]=v;pos=[X(x),WALK_EYE_Y,Z(z)];if(!valid(pos[0],pos[2])){let best=null;for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){let xx=pos[0]+i*.1,zz=pos[2]+j*.1;if(valid(xx,zz)&&(!best||i*i+j*j<best[0]))best=[i*i+j*j,xx,zz];}if(best)pos=[best[1],WALK_EYE_Y,best[2]];}pos[1]=eyeY(pos[0],pos[2]);yaw=targetYaw=a;pitch=targetPitch=key==='entry'?-.22:key==='storage'?-.39:key==='bath2'?-.28:-.08;velF=velS=0;fov=74;setMode('walk');setRoomSelection(key);refreshDoorUI();if(!isCoarse&&canvas.requestPointerLock){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}} $('orbit').onclick=reset;$('walk').onclick=()=>visit('entry');$('reset').onclick=reset;$('doorToggle').onclick=()=>toggleDoor(activeDoor);$('roomSelect').onchange=e=>{if(e.target.value)visit(e.target.value);else setRoomSelection('');};$('rooms').onclick=()=>{showRooms=!showRooms;$('rooms').classList.toggle('active',showRooms);dirty=true;};
 function checkShow(on){clearMovementInput();checkOn=on;checkFocus=-1;$('checkPanel').style.display=on?'block':'none';$('checkDoors').classList.toggle('active',on);if(on){reset();$('info').style.display='none';}dirty=true;}
 function setWallMode(on){fullOrbit=on;$('walls').classList.toggle('active',on);$('walls').textContent=on?'벽 전체':'벽 낮게';$('walls').setAttribute('aria-pressed',String(on));dirty=true;}
 $('walls').onclick=()=>setWallMode(!fullOrbit);
@@ -732,7 +790,7 @@ if(beforeF!==afterF)velF=0;if(beforeS!==afterS)velS=0;
 for(const b of moveButtons){const pressed=held.has(b.dataset.m);b.classList.toggle('pressed',pressed);b.setAttribute('aria-pressed',String(pressed));}}
 function setContact(id,d){if(!padContacts.has(id)||padContacts.get(id)!==d){padContacts.delete(id);padContacts.set(id,d);syncPad();}}
 function endContact(id){if(padContacts.delete(id))syncPad();}
-function clearMovementInput(){padContacts.clear();held.clear();keys.clear();pointers.clear();velF=velS=0;syncPad();}
+function clearMovementInput(){padContacts.clear();held.clear();keys.clear();pointers.clear();releaseJoystick();velF=velS=0;syncPad();}
 // Native touch events provide the authoritative live touches list on iOS/Android.
 function reconcileTouches(e){const live=new Set(Array.from(e.touches||[],t=>'t:'+t.identifier));let changed=false;for(const k of padContacts.keys()){if(typeof k==='string'&&k.startsWith('t:')&&!live.has(k)){padContacts.delete(k);changed=true;}}if(changed)syncPad();}
 if(nativeTouch){movePad.addEventListener('touchstart',e=>{let used=false;for(const t of e.changedTouches){const d=directionAt(t.clientX,t.clientY);if(d){setContact('t:'+t.identifier,d);used=true;}}if(used)e.preventDefault();reconcileTouches(e);},{passive:false});
@@ -742,7 +800,40 @@ for(const event of ['touchend','touchcancel'])document.addEventListener(event,e=
 movePad.addEventListener('pointerdown',e=>{if(nativeTouch&&e.pointerType==='touch')return;if(e.button!==0)return;const d=directionAt(e.clientX,e.clientY);if(!d)return;e.preventDefault();setContact('p:'+e.pointerId,d);try{movePad.setPointerCapture(e.pointerId);}catch{}});
 window.addEventListener('pointermove',e=>{const id='p:'+e.pointerId;if(!padContacts.has(id))return;if(e.pointerType==='mouse'&&!(e.buttons&1)){endContact(id);return;}setContact(id,directionAt(e.clientX,e.clientY));},{capture:true});
 for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,e=>{endContact('p:'+e.pointerId);},{capture:true});
+// Analog movement is independent of the canvas look pointer, so two thumbs can move and look together.
+const joystick=$('joystick'),stick=$('stick');let joyContact=null;
+function updateJoystick(x,y){
+ const r=joystick.getBoundingClientRect(), radius=Math.max(1,(Math.min(r.width,r.height)-stick.offsetWidth)/2-5);
+ const dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),len=Math.hypot(dx,dy),factor=len>radius?radius/len:1;
+ const jx=dx*factor,jy=dy*factor;
+ stick.style.transform='translate(-50%,-50%) translate('+jx+'px,'+jy+'px)';
+ const dead=.12, strength=clamp((Math.min(1,len/radius)-dead)/(1-dead),0,1);
+ joystickF=len>0?-dy/len*strength:0;joystickS=len>0?dx/len*strength:0;
+ if(Math.abs(joystickF)<1e-6){joystickF=0;velF=0;}
+ if(Math.abs(joystickS)<1e-6){joystickS=0;velS=0;}
+ joystick.classList.add('engaged');dirty=true;
+}
+function releaseJoystick(id=null){
+ if(id!==null&&id!==joyContact)return;
+ joyContact=null;
+ joystickF=joystickS=0;velF=velS=0;
+ stick.style.transform='translate(-50%,-50%)';joystick.classList.remove('engaged');
+}
+function claimJoystick(id,x,y){
+ if(mode!=='walk'||joystick.hidden||joyContact!==null)return false;
+ joyContact=id;updateJoystick(x,y);return true;
+}
+// Native Touch Events for iOS/Android, with pointer-capture fallback and explicit release handling.
+if(nativeTouch){
+ joystick.addEventListener('touchstart',e=>{for(const t of e.changedTouches)if(claimJoystick('t:'+t.identifier,t.clientX,t.clientY)){if(e.cancelable)e.preventDefault();break;}},{passive:false});
+ document.addEventListener('touchmove',e=>{if(joyContact===null||!joyContact.startsWith('t:'))return;for(const t of e.changedTouches)if(joyContact==='t:'+t.identifier){updateJoystick(t.clientX,t.clientY);if(e.cancelable)e.preventDefault();break;}if(!Array.from(e.touches||[]).some(t=>'t:'+t.identifier===joyContact))releaseJoystick();},{capture:true,passive:false});
+ for(const event of ['touchend','touchcancel'])document.addEventListener(event,e=>{if(joyContact===null||!joyContact.startsWith('t:'))return;for(const t of e.changedTouches)if(joyContact==='t:'+t.identifier){releaseJoystick();return;}if(!Array.from(e.touches||[]).some(t=>'t:'+t.identifier===joyContact))releaseJoystick();},{capture:true,passive:true});
+}
+joystick.addEventListener('pointerdown',e=>{if(nativeTouch&&e.pointerType==='touch')return;if(e.button!==0||!claimJoystick('p:'+e.pointerId,e.clientX,e.clientY))return;e.preventDefault();try{joystick.setPointerCapture(e.pointerId);}catch{}});
+window.addEventListener('pointermove',e=>{if(joyContact!=='p:'+e.pointerId)return;if(e.pointerType==='mouse'&&!(e.buttons&1)){releaseJoystick();return;}updateJoystick(e.clientX,e.clientY);},{capture:true});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,e=>releaseJoystick('p:'+e.pointerId),{capture:true});
+joystick.addEventListener('contextmenu',e=>{e.preventDefault();releaseJoystick();});
 for(const event of ['blur','pagehide','orientationchange'])window.addEventListener(event,clearMovementInput);
 document.addEventListener('visibilitychange',clearMovementInput);document.addEventListener('fullscreenchange',clearMovementInput);
-movePad.addEventListener('contextmenu',e=>{e.preventDefault();clearMovementInput();});syncPad();
+movePad.addEventListener('contextmenu',e=>{e.preventDefault();clearMovementInput();});syncPad();syncMovementControls();setRoomSelection('');
 })();</script></body></html>
