@@ -168,11 +168,99 @@ body.menu-closed #move,body.menu-closed #joystick{bottom:max(15px,calc(env(safe-
 }
 #doorToggle{min-height:44px;min-width:140px}
 
+
+/* v15: compact, scannable model-information window. */
+#info{
+ width:min(360px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));
+ right:max(12px,env(safe-area-inset-right));padding:0;border:1px solid #fff;border-radius:15px;
+ background:#fcfdfb;box-shadow:0 8px 28px #22382e2b;z-index:6;
+ max-height:min(68vh,calc(100% - var(--top-panel-bottom,126px) - max(62px,calc(env(safe-area-inset-bottom) + 54px))));
+ overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c3d1c8 transparent;
+ font-size:12px;line-height:1.5;
+}
+#info .info-header{
+ position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;
+ padding:9px 12px;border-bottom:1px solid #e8ede8;background:#fcfdfb;border-radius:15px 15px 0 0;
+}
+#info .info-header h2{font-size:15px;font-weight:800;letter-spacing:-.35px;margin:0;color:#304c45}
+#infoClose{display:flex;flex-shrink:0;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;padding:0;font-size:24px;font-weight:500;line-height:1;color:#51645b;border:1px solid #e0e6e0;border-radius:8px;background:#f6f8f5}
+#infoClose:hover{background:#e7eeea}
+#info .info-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:10px}
+#info .area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#info .area-card{background:#eef3ee;border:1px solid #dfe9e1;border-radius:11px;padding:10px 9px;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:center}
+#info .area-label{font-size:11px;font-weight:650;color:#52645a}
+#info .area-value{font-size:20px;line-height:1.24;letter-spacing:-.65px;font-weight:800;color:#304c45;white-space:nowrap;font-variant-numeric:tabular-nums}
+#info .area-value span{font-size:12px;letter-spacing:0;margin-left:2px}
+#info .info-summary{margin:0;padding:1px 0 3px;color:#607167;font-weight:650;font-size:12px;text-align:center}
+#info .info-section{border:1px solid #e1e6e0;border-radius:10px;background:#fff;overflow:hidden}
+#info .info-section summary{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;
+ padding:10px 11px;background:#f4f7f3;color:#304c45;font-weight:750;font-size:12px;touch-action:manipulation;
+}
+#info .info-section summary::-webkit-details-marker{display:none}
+#info .info-section summary::after{content:"";width:7px;height:7px;border-right:2px solid #536c60;border-bottom:2px solid #536c60;transform:rotate(45deg);margin-right:3px;flex:0 0 auto}
+#info .info-section[open] summary::after{transform:rotate(225deg)}
+#info .info-section summary:focus-visible{outline:2px solid #38746b;outline-offset:-2px}
+#info .info-list{margin:0;padding:0 11px}
+#info .info-list>div{display:grid;grid-template-columns:minmax(60px,.72fr) minmax(0,1.6fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid #edf0eb}
+#info .info-list>div:last-child{border-bottom:0}
+#info .info-list dt{font-weight:700;color:#4f6259;line-height:1.5;word-break:keep-all}
+#info .info-list dd{margin:0;min-width:0;line-height:1.5;color:#34463d;overflow-wrap:anywhere}
+#info .info-list dd strong{font-variant-numeric:tabular-nums;color:#2c4b40;font-weight:750}
+#info .measurements dd{text-align:right}
+#info .measurements dd small{display:block;font-size:10.5px;color:#78837a;line-height:1.4;margin-top:2px}
+#info .material-list>div{grid-template-columns:minmax(49px,.6fr) minmax(0,2fr)}
+#info .info-note{background:#f5f1e6;border:1px solid #e9e2d2;border-radius:10px;padding:10px;color:#6d6352}
+#info .info-note strong{display:block;color:#635846;font-size:12px;margin:0 0 4px}
+#info .info-note p{font-size:11px;line-height:1.6;margin:0;color:inherit}
+#info .info-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#info .info-links a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:36px;text-align:center;padding:5px 6px;border:1px solid #dce3df;border-radius:8px;background:#fff;color:#304c45;text-decoration:none;font-size:11px;font-weight:750}
+#info .info-links a:hover{background:#eaf0eb}
+#info .info-naver{width:17px;height:17px;flex:0 0 17px;display:flex;align-items:center;justify-content:center;background:#03c75a;color:white;border-radius:4px;font:900 12px/1 Arial,sans-serif}
+@media(max-width:650px),(pointer:coarse),(any-pointer:coarse){
+ #info{left:50%;right:auto;transform:translateX(-50%);width:min(340px,calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right))));font-size:12px}
+ #info .area-value{font-size:19px}
+}
+
 </style></head><body class="menu-closed">
 <canvas id="scene" aria-label="회전 가능한 3D 주택 모형" tabindex="0"></canvas><div id="labels"></div><div id="aimDot" aria-hidden="true"></div>
 <button type="button" id="menuToggle" class="panel" aria-label="메뉴 열기" aria-controls="top bottom zoom info checkPanel" aria-expanded="false" title="메뉴 열기"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
-<div id="top"><div id="heading" class="panel"><a id="back" href="index.html" aria-label="집 선택" title="집 선택"><span aria-hidden="true">←</span></a><div class="heading-copy"><h1>신현동 동심포레스트타운 316동</h1><small>방 3개 · 욕실 2개 · 빈집 구조</small></div><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer" aria-label="네이버 매물 보기" title="네이버 매물 보기"><span aria-hidden="true">N</span></a></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 모델링</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면" aria-label="전체 화면">⛶</button></div></div>
-<div id="info" class="panel"><h2>모델 정보</h2><table><tr><td>매물 면적</td><td>전용 52.74㎡ · 공급 58.41㎡</td></tr><tr><td>구성</td><td>현관, 거실, 주방, 방 3개, 욕실 2개, 다용도실, 수납공간</td></tr><tr><td>현관</td><td>체커보드 타일·검은 문턱·내부 선반과 서랍이 있는 신발장·줄무늬 3연동 중문</td></tr><tr><td>주방</td><td>ㄱ자 싱크대·3단 서랍·후드·가로 유리 상부장·회색 벽 타일</td></tr><tr><td>거실</td><td>우드마루·대형 미닫이창·난간·아트월·우물형 천장</td></tr><tr><td>방 2</td><td>양쪽 양개형 붙박이장 (왼쪽 4문·거울 1문, 오른쪽 6문) 및 창문</td></tr><tr><td>공용 욕실</td><td>벽걸이 세면대·모자이크 타일·골드 포인트 샤워 파티션·유리 선반</td></tr><tr><td>안방</td><td>별도 수납공간·반투명 욕실문·비데·상부 수납장</td></tr><tr><td>다용도실</td><td>확장형 공간·보일러 배관·건조대·배수구</td></tr><tr><td>모델 바닥 면적</td><td>약 52.7㎡ (다용도실·벽체 제외 가정)</td></tr><tr><td>주방 추정</td><td>ㄱ자 약 6.9㎡ · 뒤 조리대 쪽 폭 약 1.56m (벽 중심 기준)</td></tr><tr><td>수납공간 추정</td><td>약 1.3㎡ · 벽 중심 약 0.97 × 1.52m</td></tr><tr><td>방 추정 면적</td><td>방 1 약 6.5㎡ · 방 2 약 7.6㎡ · 안방 약 8.4㎡ (붙박이장 포함)</td></tr></table><p class="warning"><b>실측 전 추정 모델</b><br>네이버 매물의 전용 52.74㎡·공급 58.41㎡ 및 내부 사진, 제공된 영상으로 비율을 보정했습니다. 개별 실측 치수가 공개되어 있지 않아 벽 위치, 개별 치수, 층고 및 개구부는 추정값입니다. 다용도실을 전용면적 외 서비스 공간으로 가정해 보정했으며 실제 전용면적 산정 방식은 확인되지 않았습니다. 가구 구입·시공 판단 전 실측이 필요합니다.</p><p><a href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 보기</a> · <a href="video-home-floorplan.svg" target="_blank" rel="noopener">2D 도면 보기</a></p></div>
+<div id="top"><div id="heading" class="panel"><a id="back" href="index.html" aria-label="집 선택" title="집 선택"><span aria-hidden="true">←</span></a><div class="heading-copy"><h1>신현동 동심포레스트타운 316동</h1><small>방 3개 · 욕실 2개 · 빈집 구조</small></div><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer" aria-label="네이버 매물 보기" title="네이버 매물 보기"><span aria-hidden="true">N</span></a></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 모델링</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details" aria-controls="info" aria-expanded="false">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면" aria-label="전체 화면">⛶</button></div></div>
+<div id="info" class="panel" role="region" aria-labelledby="infoTitle">
+ <div class="info-header"><h2 id="infoTitle">모델 정보</h2><button type="button" id="infoClose" aria-label="모델 정보 닫기" title="닫기">×</button></div>
+ <div class="info-body">
+  <div class="area-grid" aria-label="매물 면적">
+   <div class="area-card"><span class="area-label">전용면적</span><strong class="area-value">52.74<span>㎡</span></strong></div>
+   <div class="area-card"><span class="area-label">공급면적</span><strong class="area-value">58.41<span>㎡</span></strong></div>
+  </div>
+  <p class="info-summary">방 3개 · 욕실 2개</p>
+  <details class="info-section" open>
+   <summary>공간별 추정 면적</summary>
+   <dl class="info-list measurements">
+    <div><dt>모델 바닥</dt><dd><strong>약 52.7㎡</strong><small>다용도실·벽체 제외 가정</small></dd></div>
+    <div><dt>주방</dt><dd><strong>약 6.9㎡</strong><small>ㄱ자 · 뒤 조리대 쪽 폭 1.56m (벽 중심)</small></dd></div>
+    <div><dt>수납공간</dt><dd><strong>약 1.3㎡</strong><small>약 0.97 × 1.52m (벽 중심)</small></dd></div>
+    <div><dt>방 1</dt><dd><strong>약 6.5㎡</strong></dd></div>
+    <div><dt>방 2</dt><dd><strong>약 7.6㎡</strong></dd></div>
+    <div><dt>안방</dt><dd><strong>약 8.4㎡</strong><small>방 면적은 붙박이장 포함 추정</small></dd></div>
+   </dl>
+  </details>
+  <details class="info-section">
+   <summary>공간별 설비 및 마감</summary>
+   <dl class="info-list material-list">
+    <div><dt>현관</dt><dd>체커보드 타일, 검은 문턱, 선반·서랍형 신발장, 줄무늬 3연동 중문</dd></div>
+    <div><dt>주방</dt><dd>ㄱ자 싱크대, 3단 서랍, 후드, 가로 유리 상부장, 회색 벽 타일</dd></div>
+    <div><dt>거실</dt><dd>우드마루, 대형 미닫이창, 난간, 아트월, 우물형 천장</dd></div>
+    <div><dt>방 2</dt><dd>양개형 붙박이장 (왼쪽 4문·거울 1문, 오른쪽 6문), 창문</dd></div>
+    <div><dt>공용 욕실</dt><dd>벽걸이 세면대, 모자이크 타일, 골드 포인트 샤워 파티션, 유리 선반</dd></div>
+    <div><dt>안방</dt><dd>별도 수납공간, 반투명 욕실문, 비데, 상부 수납장</dd></div>
+    <div><dt>다용도실</dt><dd>확장형 공간, 보일러 배관, 건조대, 배수구</dd></div>
+   </dl>
+  </details>
+  <div class="info-note"><strong>실측 전 추정 모델</strong><p>매물 면적과 제공된 사진·영상으로 비율을 추정했습니다. 다용도실은 서비스 공간으로 가정했으며 실제 전용면적 산정 방식과 개별 치수는 확인되지 않았습니다. 가구 구매·시공 전 실측이 필요합니다.</p></div>
+  <div class="info-links"><a href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer"><span class="info-naver" aria-hidden="true">N</span>네이버 매물 ↗</a><a href="video-home-floorplan.svg" target="_blank" rel="noopener">2D 도면 보기 ↗</a></div>
+ </div>
+</div>
 <div id="checkPanel"><button id="checkClose">닫기</button><div id="checkSummary"></div><div id="checkList"></div><button id="checkAll">전체</button></div>
 <div id="move"><button data-m="f" aria-label="앞으로">↑</button><button data-m="l" aria-label="왼쪽">←</button><button data-m="b" aria-label="뒤로">↓</button><button data-m="r" aria-label="오른쪽">→</button></div>
 <div id="joystick" role="group" aria-label="이동 조이스틱" hidden><div id="stick" class="stick" aria-hidden="true"></div></div>
@@ -930,14 +1018,21 @@ function focusRoom(key){
  setMode('orbit');setRoomSelection(key);refreshDoorUI();dirty=true;
 }
 function reset(){leaveOrbitFocus();shoeInterior=false;theta=DEFAULT_ORBIT.theta;phi=DEFAULT_ORBIT.phi;dist=DEFAULT_ORBIT.dist;target=[...DEFAULT_ORBIT.target];setWallMode(DEFAULT_ORBIT.fullWalls);fov=74;velF=velS=0;setMode('orbit');setRoomSelection('');refreshDoorUI();}function visit(key){const v=visits[key];if(!v)return;leaveOrbitFocus();shoeInterior=key==='shoe';let [x,z,a]=v;pos=[X(x),WALK_EYE_Y,Z(z)];if(!valid(pos[0],pos[2])){let best=null;for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){let xx=pos[0]+i*.1,zz=pos[2]+j*.1;if(valid(xx,zz)&&(!best||i*i+j*j<best[0]))best=[i*i+j*j,xx,zz];}if(best)pos=[best[1],WALK_EYE_Y,best[2]];}pos[1]=eyeY(pos[0],pos[2]);yaw=targetYaw=a;pitch=targetPitch=key==='entry'?-.22:key==='storage'?-.39:key==='bath2'?-.28:-.08;velF=velS=0;fov=74;setMode('walk');setRoomSelection(key);refreshDoorUI();if(!isCoarse&&canvas.requestPointerLock){try{canvas.requestPointerLock()?.catch?.(()=>{});}catch{}}} $('orbit').onclick=reset;$('walk').onclick=()=>visit('entry');$('reset').onclick=reset;$('doorToggle').onclick=()=>toggleDoor(activeDoor);$('roomSelect').onchange=e=>{const key=e.target.value;if(!key){setRoomSelection('');return;}if(mode==='orbit')focusRoom(key);else visit(key);};$('rooms').onclick=()=>{showRooms=!showRooms;$('rooms').classList.toggle('active',showRooms);dirty=true;};
-function checkShow(on){clearMovementInput();checkOn=on;checkFocus=-1;$('checkPanel').style.display=on?'block':'none';$('checkDoors').classList.toggle('active',on);if(on){reset();$('info').style.display='none';}dirty=true;}
+function checkShow(on){clearMovementInput();checkOn=on;checkFocus=-1;$('checkPanel').style.display=on?'block':'none';$('checkDoors').classList.toggle('active',on);if(on){reset();setInfoOpen(false);}dirty=true;}
 function setWallMode(on){fullOrbit=on;$('walls').classList.toggle('active',on);$('walls').textContent=on?'벽 전체':'벽 낮게';$('walls').setAttribute('aria-pressed',String(on));dirty=true;}
 $('walls').onclick=()=>{shoeAutoWalls=null;setWallMode(!fullOrbit);};
 const badCount=checkResults.filter(r=>r.hit).length;$('checkSummary').textContent=doorDefs.length+'개 문 검사 · 간섭 '+badCount+'개 / 미검출 '+(doorDefs.length-badCount)+'개';
 for(let i of doorDefs.map((_,i)=>i).sort((a,b)=>Number(checkResults[b].hit)-Number(checkResults[a].hit))){let d=doorDefs[i],r=checkResults[i],row=document.createElement('div'),b=document.createElement('button'),status=document.createElement('span');row.className='checkrow';b.textContent=d.name+(d.kind==='slider'?' · 3연동':' · '+Math.round((d.width||DOOR_WIDTH)*100)+'cm');b.onclick=()=>{reset();checkFocus=i;let g=doorGeo[i];target=g.slider?(g.type==='v'?[g.line,.45,(g.a+g.b)/2]:[(g.a+g.b)/2,.45,g.line]):[g.x,.45,g.z];theta=0;phi=1.48;dist=5.8;if(isCoarse)$('checkPanel').style.display='none';dirty=true;};status.className=r.hit?'bad':'good';status.textContent=r.hit?'간섭 · '+r.kinds.join('/'):'미검출';row.append(b,status);$('checkList').append(row);}
 $('checkDoors').onclick=()=>{if(checkOn&&$('checkPanel').style.display==='none'){$('checkPanel').style.display='block';return;}checkShow(!checkOn);};$('checkClose').onclick=()=>checkShow(false);$('checkAll').onclick=()=>{reset();checkFocus=-1;dirty=true;};
 
-function zoom(k){if(mode==='orbit')dist=clamp(dist*k,focusedRoom?Math.min(7,Math.max(1.8,3.3/orbitScale())):7,38);else fov=clamp(fov*k,38,100);dirty=true;}$('plus').onclick=()=>zoom(.83);$('minus').onclick=()=>zoom(1.2);$('label').onclick=()=>{showLabels=!showLabels;$('label').classList.toggle('active',showLabels);dirty=true;};$('details').onclick=()=>{let on=$('info').style.display!=='block';$('info').style.display=on?'block':'none';$('details').classList.toggle('active',on);};$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('이 브라우저는 전체 화면 전환을 지원하지 않습니다. 브라우저 가로 화면을 이용해 주세요.');}catch(e){alert('전체 화면 전환을 사용할 수 없습니다.');}};
+function zoom(k){if(mode==='orbit')dist=clamp(dist*k,focusedRoom?Math.min(7,Math.max(1.8,3.3/orbitScale())):7,38);else fov=clamp(fov*k,38,100);dirty=true;}$('plus').onclick=()=>zoom(.83);$('minus').onclick=()=>zoom(1.2);$('label').onclick=()=>{showLabels=!showLabels;$('label').classList.toggle('active',showLabels);dirty=true;};function setInfoOpen(on,restoreFocus=false){
+ $('info').style.display=on?'block':'none';$('details').classList.toggle('active',on);
+ $('details').setAttribute('aria-expanded',String(on));
+ if(on){updateTopPanelClearance();$('info').scrollTop=0;}
+ else if(restoreFocus)$('details').focus({preventScroll:true});
+}
+$('details').onclick=()=>setInfoOpen($('info').style.display!=='block');
+$('infoClose').onclick=()=>setInfoOpen(false,true);$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else alert('이 브라우저는 전체 화면 전환을 지원하지 않습니다. 브라우저 가로 화면을 이용해 주세요.');}catch(e){alert('전체 화면 전환을 사용할 수 없습니다.');}};
 canvas.addEventListener('contextmenu',e=>e.preventDefault());let pointers=new Map();document.addEventListener('pointerlockchange',()=>{dirty=true;});canvas.addEventListener('click',()=>{if(mode==='walk'&&!isCoarse&&document.pointerLockElement!==canvas)canvas.requestPointerLock?.();});document.addEventListener('mousemove',e=>{if(mode!=='walk'||isCoarse||document.pointerLockElement!==canvas)return;touchLook=false;targetYaw+=e.movementX*.0032;targetPitch=clamp(targetPitch-e.movementY*.0027,-1.05,1.05);dirty=true;});canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);});canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;let old=pointers.get(e.pointerId),now=[e.clientX,e.clientY],dx=now[0]-old[0],dy=now[1]-old[1];if(pointers.size===2){let other=[...pointers.entries()].find(a=>a[0]!==e.pointerId)[1],a=Math.hypot(old[0]-other[0],old[1]-other[1]),b=Math.hypot(now[0]-other[0],now[1]-other[1]);if(a>5&&b>5){zoom(a/b);if(mode==='orbit'){let k=dist*.00075;target[0]-=(Math.cos(theta)*dx+Math.sin(theta)*dy)*k;target[2]-=(-Math.sin(theta)*dx+Math.cos(theta)*dy)*k;}}}else if(pointers.size===1){if(mode==='orbit'){if(e.shiftKey||e.buttons===2){let k=dist*.0015;target[0]-=(Math.cos(theta)*dx+Math.sin(theta)*dy)*k;target[2]-=(-Math.sin(theta)*dx+Math.cos(theta)*dy)*k;}else{theta-=dx*.007;phi=clamp(phi+dy*.007,.12,1.565);}}else if(isCoarse||document.pointerLockElement!==canvas){touchLook=e.pointerType==='touch'||(!e.pointerType&&isCoarse);targetYaw+=dx*(touchLook?TOUCH_LOOK_X:.0042);targetPitch=clamp(targetPitch-dy*(touchLook?TOUCH_LOOK_Y:.0042),-1.05,1.05);}dirty=true;}pointers.set(e.pointerId,now);});for(let e of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(e,v=>pointers.delete(v.pointerId));canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001));},{passive:false});window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){e.preventDefault();keys.add(k);}if((k==='e'||e.code==='KeyE')&&mode==='walk'&&!e.repeat){e.preventDefault();toggleDoor();}if(k==='escape'&&document.pointerLockElement===canvas)document.exitPointerLock?.();});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));// Direction-pad contacts are tracked by ID, not by the button where the gesture began.
 const movePad=$('move'), moveButtons=[...movePad.querySelectorAll('[data-m]')], padContacts=new Map();
 const nativeTouch='TouchEvent' in window && (navigator.maxTouchPoints>0 || 'ontouchstart' in window);
