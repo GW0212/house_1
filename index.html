@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f0">
+<title>집 3D 모델링</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#f6f5f0;--text:#202b27;--muted:#6e776f;--line:#e5e4dc;--green:#305449}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid #6e9b7f;outline-offset:3px}
+.wrap{max-width:1110px;margin:0 auto;padding:0 30px}
+header{border-bottom:1px solid #e6e5dd;background:#fbfaf7}header .wrap{height:68px;display:flex;align-items:center;justify-content:center;gap:10px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.6px}.brand svg{width:29px;height:29px;color:var(--green)}
+main{padding-top:27px;padding-bottom:max(40px,env(safe-area-inset-bottom))}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.house{border:1px solid var(--line);border-radius:19px;background:#fff;overflow:hidden;box-shadow:0 12px 38px #29382a09;display:flex;flex-direction:column;max-width:520px}
+.preview{display:flex;align-items:center;justify-content:center;height:340px;padding:14px;background:#e8e3dc;position:relative;overflow:hidden;min-height:0}.preview img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0;object-fit:contain;flex-shrink:1}.preview:focus-visible{outline-offset:-4px}
+.body{padding:21px;display:flex;flex-direction:column;gap:9px;flex:1}h2{font-size:20px;line-height:1.4;margin:0;letter-spacing:-.65px;word-break:keep-all;text-align:center}.description{margin:0;text-align:center;font-size:14px;color:var(--muted)}
+.actions{display:flex;gap:9px;margin-top:13px}.action{min-height:47px;border-radius:11px;font-size:14px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;transition:background .15s;flex:1}.primary{background:var(--green);color:white}.primary:hover{background:#244438}.secondary{border:1px solid #ccd4cc;color:#34554a;background:#fff}.secondary:hover{background:#edf1ed}.empty{color:var(--muted);padding:32px;text-align:center;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:620px){.wrap{padding-left:17px;padding-right:17px}header .wrap{height:60px}.brand{font-size:17px}main{padding-top:18px}.preview{height:clamp(270px,80vw,350px);padding:12px}.body{padding:18px}h2{font-size:19px}.actions{margin-top:10px}.action{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 14.5 16 4l13 10.5V28H3V14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 28V17h8v11M3 14.5h26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>집 3D 모델링</div></div></header>
+<main class="wrap"><div id="houses" class="grid"></div><noscript><p><a href="video-home.html">신현동 동심포레스트타운 316동 3D 모델 보기</a></p><p><a href="https://naver.me/GNJ1msxG">네이버 매물 보기</a></p></noscript></main>
+<script src="homes.js"></script>
+<script>
+const houses=Array.isArray(window.HOMES)?window.HOMES:[],root=document.querySelector('#houses');
+function node(t,c,txt){const n=document.createElement(t);if(c)n.className=c;if(txt)n.textContent=txt;return n;}
+function link(href,c,label,external=false){let a=node('a',c,label);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer'}return a;}
+houses.forEach(h=>{
+ const article=node('article','house'),preview=link(h.model,'preview','');preview.setAttribute('aria-label',h.name+' 3D 모델 열기');
+ const image=node('img');image.src=h.preview;image.alt=h.name+' 3D 전체 조망';preview.append(image);
+ const body=node('div','body');body.append(node('h2','',h.name),node('p','description',h.description));
+ const actions=node('div','actions');actions.append(link(h.model,'action primary','3D 모델 보기 →'),link(h.listing,'action secondary','네이버 매물 ↗',true));
+ body.append(actions);article.append(preview,body);root.append(article);
+});
+if(!houses.length)root.append(node('div','empty','등록된 집이 없습니다.'));
+</script>
+</body>
+</html>
