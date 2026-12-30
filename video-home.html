@@ -115,12 +115,52 @@
 body.menu-closed #top,body.menu-closed #bottom,body.menu-closed #zoom,
 body.menu-closed #info,body.menu-closed #checkPanel{display:none!important}
 body.menu-closed #move,body.menu-closed #joystick{bottom:max(15px,calc(env(safe-area-inset-bottom) + 12px))}
-/* Keep the original panel anchors. Only protect the heading text from the new icon on narrow or desktop screens. */
-@media(max-width:360px) and (orientation:portrait){
- #heading{padding-left:36px;padding-right:36px}
+/* v14: reserve independent space for the hamburger; no overlapping top panels. */
+:root{
+ --menu-edge-left:max(8px,env(safe-area-inset-left));
+ --menu-edge-right:max(8px,env(safe-area-inset-right));
+ --menu-top:max(8px,env(safe-area-inset-top));
+ --menu-clearance:44px; /* 36px menu button + 8px visible gap */
 }
-@media(min-width:651px) and (pointer:fine) and (min-height:501px){
- #heading{padding-left:43px}
+#menuToggle{top:var(--menu-top);left:var(--menu-edge-left)}
+#top{
+ left:calc(var(--menu-edge-left) + var(--menu-clearance));
+ right:calc(var(--menu-edge-right) + var(--menu-clearance));
+}
+#heading{
+ display:grid;grid-template-columns:34px minmax(0,1fr) 34px;
+ align-items:center;column-gap:6px;min-width:0;padding:6px 8px;
+}
+#heading .heading-copy{min-width:0;text-align:center}
+#heading h1{margin:0 0 3px;text-align:center;line-height:1.23;word-break:keep-all;overflow-wrap:anywhere}
+#heading small{display:block;text-align:center;line-height:1.3;white-space:normal}
+#heading #back,#heading .listing-link{
+ width:34px;height:34px;min-width:34px;margin:0;padding:0;display:flex;
+ align-items:center;justify-content:center;border-radius:9px;text-decoration:none;
+ line-height:1;touch-action:manipulation;box-sizing:border-box;
+}
+#heading #back{border:1px solid #dce3df;background:#f8faf8;color:#304c45;font-size:23px;font-weight:800}
+#heading #back:hover{background:#e7eeea;text-decoration:none}
+#heading .listing-link{background:#03c75a;color:#fff;font-family:Arial,system-ui,sans-serif;font-size:21px;font-weight:900}
+#heading .listing-link:hover{background:#00ad4d;text-decoration:none}
+#heading a:focus-visible{outline:2px solid #38746b;outline-offset:2px}
+#info,#checkPanel{top:var(--top-panel-bottom,126px)}
+#info{max-height:min(72vh,calc(100% - var(--top-panel-bottom,126px) - max(16px,env(safe-area-inset-bottom))))}
+@media(max-width:650px),(pointer:coarse),(any-pointer:coarse){
+ #heading{grid-template-columns:32px minmax(0,1fr) 32px;gap:5px;padding:5px 7px}
+ #heading h1{font-size:clamp(12px,3.3vw,14px)}
+ #heading small{font-size:10px}
+ #heading #back,#heading .listing-link{width:32px;height:32px;min-width:32px}
+ #heading #back{font-size:21px}
+ #heading .listing-link{font-size:20px}
+}
+/* Very narrow portrait screens keep the same centered full-width bars on a separate row. */
+@media(max-width:360px) and (orientation:portrait){
+ #top{top:calc(var(--menu-top) + var(--menu-clearance));left:var(--menu-edge-left);right:var(--menu-edge-right)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #heading{width:min(44%,300px);min-width:0}
+ #toolbar{width:min(55%,440px)}
 }
 #doorCtl{
  top:calc(50% + 12px);left:50%;right:auto;bottom:auto;transform:translateX(-50%);
@@ -131,7 +171,7 @@ body.menu-closed #move,body.menu-closed #joystick{bottom:max(15px,calc(env(safe-
 </style></head><body class="menu-closed">
 <canvas id="scene" aria-label="회전 가능한 3D 주택 모형" tabindex="0"></canvas><div id="labels"></div><div id="aimDot" aria-hidden="true"></div>
 <button type="button" id="menuToggle" class="panel" aria-label="메뉴 열기" aria-controls="top bottom zoom info checkPanel" aria-expanded="false" title="메뉴 열기"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
-<div id="top"><div id="heading" class="panel"><h1>신현동 동심포레스트타운 316동</h1><div class="heading-meta"><small>방 3개 · 욕실 2개 · 빈집 구조</small><div class="heading-links"><a id="back" href="index.html">← 집 선택</a><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 ↗</a></div></div></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 모델링</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면" aria-label="전체 화면">⛶</button></div></div>
+<div id="top"><div id="heading" class="panel"><a id="back" href="index.html" aria-label="집 선택" title="집 선택"><span aria-hidden="true">←</span></a><div class="heading-copy"><h1>신현동 동심포레스트타운 316동</h1><small>방 3개 · 욕실 2개 · 빈집 구조</small></div><a class="listing-link" href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer" aria-label="네이버 매물 보기" title="네이버 매물 보기"><span aria-hidden="true">N</span></a></div><div id="toolbar" class="panel"><button id="orbit" class="active">3D 모델링</button><button id="walk">집 안 걷기</button><button id="walls" class="active" aria-pressed="true">벽 전체</button><button id="label">설비 이름</button><button id="rooms" class="active">공간 이름</button><button id="details">모델 정보</button><button id="checkDoors">문 검사</button><button id="full" title="전체 화면" aria-label="전체 화면">⛶</button></div></div>
 <div id="info" class="panel"><h2>모델 정보</h2><table><tr><td>매물 면적</td><td>전용 52.74㎡ · 공급 58.41㎡</td></tr><tr><td>구성</td><td>현관, 거실, 주방, 방 3개, 욕실 2개, 다용도실, 수납공간</td></tr><tr><td>현관</td><td>체커보드 타일·검은 문턱·내부 선반과 서랍이 있는 신발장·줄무늬 3연동 중문</td></tr><tr><td>주방</td><td>ㄱ자 싱크대·3단 서랍·후드·가로 유리 상부장·회색 벽 타일</td></tr><tr><td>거실</td><td>우드마루·대형 미닫이창·난간·아트월·우물형 천장</td></tr><tr><td>방 2</td><td>양쪽 양개형 붙박이장 (왼쪽 4문·거울 1문, 오른쪽 6문) 및 창문</td></tr><tr><td>공용 욕실</td><td>벽걸이 세면대·모자이크 타일·골드 포인트 샤워 파티션·유리 선반</td></tr><tr><td>안방</td><td>별도 수납공간·반투명 욕실문·비데·상부 수납장</td></tr><tr><td>다용도실</td><td>확장형 공간·보일러 배관·건조대·배수구</td></tr><tr><td>모델 바닥 면적</td><td>약 52.7㎡ (다용도실·벽체 제외 가정)</td></tr><tr><td>주방 추정</td><td>ㄱ자 약 6.9㎡ · 뒤 조리대 쪽 폭 약 1.56m (벽 중심 기준)</td></tr><tr><td>수납공간 추정</td><td>약 1.3㎡ · 벽 중심 약 0.97 × 1.52m</td></tr><tr><td>방 추정 면적</td><td>방 1 약 6.5㎡ · 방 2 약 7.6㎡ · 안방 약 8.4㎡ (붙박이장 포함)</td></tr></table><p class="warning"><b>실측 전 추정 모델</b><br>네이버 매물의 전용 52.74㎡·공급 58.41㎡ 및 내부 사진, 제공된 영상으로 비율을 보정했습니다. 개별 실측 치수가 공개되어 있지 않아 벽 위치, 개별 치수, 층고 및 개구부는 추정값입니다. 다용도실을 전용면적 외 서비스 공간으로 가정해 보정했으며 실제 전용면적 산정 방식은 확인되지 않았습니다. 가구 구입·시공 판단 전 실측이 필요합니다.</p><p><a href="https://naver.me/GNJ1msxG" target="_blank" rel="noopener noreferrer">네이버 매물 보기</a> · <a href="video-home-floorplan.svg" target="_blank" rel="noopener">2D 도면 보기</a></p></div>
 <div id="checkPanel"><button id="checkClose">닫기</button><div id="checkSummary"></div><div id="checkList"></div><button id="checkAll">전체</button></div>
 <div id="move"><button data-m="f" aria-label="앞으로">↑</button><button data-m="l" aria-label="왼쪽">←</button><button data-m="b" aria-label="뒤로">↓</button><button data-m="r" aria-label="오른쪽">→</button></div>
@@ -143,8 +183,16 @@ body.menu-closed #move,body.menu-closed #joystick{bottom:max(15px,calc(env(safe-
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id), canvas=$('scene');
 const menuToggle=$('menuToggle'),menuPanels=['top','bottom','zoom','info','checkPanel'].map($);
+function updateTopPanelClearance(){
+ if(document.body.classList.contains('menu-closed'))return;
+ const bottom=Math.ceil($('top').getBoundingClientRect().bottom+8);
+ document.documentElement.style.setProperty('--top-panel-bottom',bottom+'px');
+}
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateTopPanelClearance).observe($('top'));
+window.addEventListener('resize',updateTopPanelClearance);
 function setMenuOpen(open){
  document.body.classList.toggle('menu-closed',!open);
+ if(open)updateTopPanelClearance();
  menuToggle.setAttribute('aria-expanded',String(open));
  const label=open?'메뉴 닫기':'메뉴 열기';
  menuToggle.setAttribute('aria-label',label);menuToggle.title=label;
