@@ -6,6 +6,6 @@ window.HOMES = [
     description: "방 3개 · 욕실 2개",
     model: "video-home.html",
     preview: "assets/dongsim-forest-316.png",
-    listing: "https://naver.me/GNJ1msxG"
+    listing: "https://naver.me/5kPRlmWa"
   }
 ];
