@@ -27,25 +27,220 @@ main{padding-top:27px;padding-bottom:max(40px,env(safe-area-inset-bottom))}
 .action-label{min-width:0;white-space:normal;line-height:1.3}
 @media(max-width:375px){.action{padding:10px 7px;font-size:12px;gap:4px}.naver-icon{width:18px;height:18px;flex-basis:18px;font-size:12px}}
 
+
+/* Visit checklist: all state is kept locally, independently for each house ID. */
+.preview-frame{position:relative;min-width:0}
+.checklist-trigger{position:absolute;top:11px;right:11px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #fff;border-radius:12px;background:#fffffff2;color:var(--green);box-shadow:0 3px 12px #243b2e27;cursor:pointer;touch-action:manipulation}
+.checklist-trigger:hover{background:#edf3ec}
+.checklist-trigger:focus-visible,.checklist-btn:focus-visible,.checklist-close:focus-visible{outline:3px solid #6e9b7f;outline-offset:2px}
+.checklist-glyph{position:relative;display:block;width:19px;height:23px;border:2px solid currentColor;border-radius:4px;padding:5px 2px 2px}
+.checklist-glyph:before{content:"";position:absolute;width:8px;height:4px;left:50%;top:-4px;transform:translateX(-50%);border:2px solid currentColor;border-radius:3px;background:#fff}
+.checklist-glyph i{display:flex;align-items:center;gap:2px;height:5px;font-style:normal}
+.checklist-glyph i:before{content:"";width:4px;height:2px;border-left:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(-45deg);flex-shrink:0}
+.checklist-glyph i:after{content:"";height:1.5px;background:currentColor;flex:1;border-radius:2px}
+body.checklist-open{overflow:hidden}
+.visit-dialog{border:1px solid #e2e7df;border-radius:18px;padding:0;background:#fff;color:var(--text);box-shadow:0 20px 70px #26352950;width:min(500px,calc(100% - 26px));height:auto;max-height:min(760px,calc(100vh - 32px));max-height:min(760px,calc(100dvh - max(16px,env(safe-area-inset-top)) - max(16px,env(safe-area-inset-bottom))));margin:auto;overflow:hidden}
+.visit-dialog:not([open]){display:none}
+.visit-dialog[open]{display:flex;flex-direction:column}
+.visit-dialog::backdrop{background:rgba(27,37,33,.54);backdrop-filter:blur(2px)}
+.visit-dialog.fallback-dialog{position:fixed;inset:0;z-index:1001}
+body.checklist-fallback::before{content:"";position:fixed;inset:0;background:#1b25228a;z-index:1000}
+.checklist-header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 15px 10px;border-bottom:1px solid #e9ede7;background:#fbfdf9}
+.checklist-title{min-width:0;margin:0!important;font-size:17px;line-height:1.35;letter-spacing:-.45px;text-align:left;color:#294d40;font-weight:800;word-break:keep-all}
+.checklist-header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.checklist-btn,.checklist-close{height:34px;border:1px solid #d9e2d8;border-radius:8px;background:#fff;color:#365749;font-family:inherit;font-size:12px;font-weight:700;padding:0 10px;cursor:pointer;touch-action:manipulation}
+.checklist-btn:hover,.checklist-close:hover{background:#edf2ed}
+.checklist-btn:disabled{opacity:.48;cursor:default}
+.checklist-close{width:34px;padding:0;font-size:23px;line-height:1;font-weight:500}
+.checklist-meta{flex:0 0 auto;padding:12px 16px 10px;border-bottom:1px solid #e9ede7;background:#fff}
+.checklist-house{font-size:13px;font-weight:750;line-height:1.4;color:#304c45;margin:0 0 5px;word-break:keep-all}
+.checklist-hint{font-size:11px;color:#758177;margin:0 0 9px}
+.checklist-progress{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#617267;font-size:12px;font-weight:650;margin:0 0 6px}
+.checklist-progress strong{font-size:12px;color:#365749;font-variant-numeric:tabular-nums}
+.checklist-progressbar{display:block;width:100%;height:6px;border:0;border-radius:10px;overflow:hidden;appearance:none;background:#e7ede7;color:var(--green)}
+.checklist-progressbar::-webkit-progress-bar{background:#e7ede7;border-radius:10px}
+.checklist-progressbar::-webkit-progress-value{background:#426c57;border-radius:10px}
+.checklist-progressbar::-moz-progress-bar{background:#426c57;border-radius:10px}
+.checklist-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 15px 16px;background:#f5f7f3;scrollbar-width:thin}
+.check-group{border:1px solid #e0e6de;border-radius:11px;background:#fff;margin:0 0 10px;overflow:hidden}
+.check-group:last-child{margin-bottom:0}
+.check-group h3{font-size:13px;font-weight:800;letter-spacing:-.15px;line-height:1.4;color:#304c45;background:#eaf1e9;padding:9px 11px;margin:0}
+.check-row{display:flex;align-items:center;gap:10px;min-height:43px;padding:9px 11px;cursor:pointer;border-bottom:1px solid #edf0eb;color:#2f4037;font-size:13px;line-height:1.45;touch-action:manipulation}
+.check-row:last-child{border-bottom:0}
+.check-row input{margin:0;flex:0 0 19px;width:19px;height:19px;accent-color:#3d6754;cursor:pointer}
+.check-row span{min-width:0;overflow-wrap:anywhere}
+.check-row input:checked+span{color:#64796b}
+@supports selector(:has(*)){.check-row:has(input:checked){background:#f6faf4}}
+.check-row:focus-within{outline:2px solid #88a895;outline-offset:-2px}
+.checklist-footer{flex:0 0 auto;padding:9px 15px max(9px,env(safe-area-inset-bottom));border-top:1px solid #e5ebe3;color:#68796d;font-size:11px;text-align:center;background:#fff}
+@media(max-width:375px){.visit-dialog{width:calc(100% - 18px)}.checklist-header{padding:11px}.checklist-title{font-size:15px}.checklist-header-actions{gap:5px}.checklist-btn{padding:0 8px}.checklist-meta,.checklist-scroll{padding-left:11px;padding-right:11px}.check-row{font-size:12.5px;gap:8px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3 14.5 16 4l13 10.5V28H3V14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 28V17h8v11M3 14.5h26" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>집 3D 모델링</div></div></header>
 <main class="wrap"><div id="houses" class="grid"></div><noscript><p><a href="video-home.html">신현동 동심포레스트타운 316동 3D 모델 보기</a></p><p><a href="https://naver.me/GNJ1msxG"><span class="naver-icon" aria-hidden="true">N</span> 네이버 매물 보기</a></p></noscript></main>
+
+<dialog id="visitChecklist" class="visit-dialog" aria-labelledby="visitChecklistTitle" aria-describedby="checklistHint">
+ <div class="checklist-header">
+  <h2 id="visitChecklistTitle" class="checklist-title">집 볼 때 체크할 것</h2>
+  <div class="checklist-header-actions"><button type="button" id="checklistReset" class="checklist-btn" aria-label="현재 집 체크리스트 초기화">초기화</button><button type="button" id="checklistClose" class="checklist-close" aria-label="체크리스트 닫기" title="닫기">×</button></div>
+ </div>
+ <div class="checklist-meta">
+  <p id="checklistHouse" class="checklist-house"></p>
+  <p id="checklistHint" class="checklist-hint">확인한 항목에 체크하세요.</p>
+  <div class="checklist-progress"><span>확인 완료</span><strong id="checklistCount" aria-live="polite">0 / 0</strong></div>
+  <progress id="checklistProgress" class="checklist-progressbar" max="1" value="0" aria-label="확인 완료 항목"></progress>
+ </div>
+ <div id="checklistItems" class="checklist-scroll"></div>
+ <div id="checklistStorage" class="checklist-footer" role="status">이 기기에 자동 저장됩니다.</div>
+</dialog>
+
 <script src="homes.js"></script>
 <script>
 const houses=Array.isArray(window.HOMES)?window.HOMES:[],root=document.querySelector('#houses');
 function node(t,c,txt){const n=document.createElement(t);if(c)n.className=c;if(txt)n.textContent=txt;return n;}
 function link(href,c,label,external=false){let a=node('a',c,label);a.href=href;if(external){a.target='_blank';a.rel='noopener noreferrer'}return a;}
+
+const CHECK_GROUPS=[
+ {title:'수도 · 배수',items:[
+  ['water_pressure','주방·욕실 수압과 물이 잘 나오는지'],
+  ['hot_water','냉수·온수 전환 및 온수 작동'],
+  ['drain','싱크대·세면대·샤워실 배수 상태'],
+  ['toilet','변기 물 내림 및 누수 여부'],
+  ['pipe_leak','수전·배관·싱크대 하부 누수 여부'],
+  ['drain_odor','하수구 악취·역류 흔적']
+ ]},
+ {title:'벽 · 바닥 · 천장',items:[
+  ['mold','벽·천장·창틀 곰팡이 여부'],
+  ['wallpaper','벽지 뜯김·찢김·오염 여부'],
+  ['wall_warp','벽지 들뜸·벽면 울음이나 부풀음'],
+  ['floor_warp','바닥·마루 울음, 들뜸이나 휨'],
+  ['moisture','누수·결로·습기·물자국 여부'],
+  ['cracks','벽·천장 균열 여부'],
+  ['floor_damage','바닥 찍힘·타일 파손·삐걱거림']
+ ]},
+ {title:'창호 · 출입문',items:[
+  ['windows','창문·샷시 개폐 및 잠금 상태'],
+  ['screens','방충망 찢김·창틀 틈새'],
+  ['draft','창호 주변 외풍·결로 흔적'],
+  ['doors','방문·중문·욕실문 개폐 및 손잡이'],
+  ['entry_lock','현관문·도어락 작동'],
+  ['ventilation','방과 거실의 환기 상태']
+ ]},
+ {title:'전기 · 난방 · 설비',items:[
+  ['lighting','조명과 스위치 정상 작동'],
+  ['outlets','콘센트 작동 및 위치'],
+  ['heating','보일러·난방 작동 및 상태'],
+  ['thermostats','각 방 난방 조절기 작동'],
+  ['vent_fan','욕실 환풍기 작동'],
+  ['aircon','설치된 에어컨 작동·배수 상태'],
+  ['internet','인터넷·통신 단자 위치']
+ ]},
+ {title:'주방 · 수납 · 다용도실',items:[
+  ['kitchen_cabinets','주방 상·하부장 개폐 및 파손 여부'],
+  ['countertop','싱크대 상판·실리콘 상태'],
+  ['hood','설치된 가스레인지·후드 상태'],
+  ['closets','붙박이장·신발장 개폐 및 내부 곰팡이'],
+  ['laundry','세탁기 설치 공간 및 급수·배수'],
+  ['utility_vent','다용도실 습기·환기·배수구 상태']
+ ]},
+ {title:'생활환경 · 공용시설',items:[
+  ['noise','층간·외부 소음과 주변 환경'],
+  ['odor_pests','실내 악취·해충 흔적'],
+  ['sunlight','실내 채광과 방별 밝기'],
+  ['parking','건물 주차 가능 여부 및 주차 환경'],
+  ['elevator','엘리베이터·계단·공동현관 상태'],
+  ['pets','반려동물 동반 가능 여부']
+ ]}
+];
+const CHECK_IDS=new Set(CHECK_GROUPS.flatMap(group=>group.items.map(item=>item[0])));
+const checklistDialog=document.getElementById('visitChecklist');
+const checklistItems=document.getElementById('checklistItems');
+const checklistCount=document.getElementById('checklistCount');
+const checklistProgress=document.getElementById('checklistProgress');
+const checklistReset=document.getElementById('checklistReset');
+const checklistStorage=document.getElementById('checklistStorage');
+const memoryChecks=new Map(),volatileKeys=new Set();
+let activeCheckKey=null,activeChecks=new Set(),checkInputs=new Map(),checkTrigger=null;
+const houseCheckKey=home=>'house_1:visit-checklist:v1:'+encodeURIComponent(String(home.id||home.model||home.name));
+function validChecks(values){return new Set(Array.isArray(values)?values.filter(id=>CHECK_IDS.has(id)):[])}
+function readChecks(key){
+ if(volatileKeys.has(key)){checklistStorage.textContent='저장소를 사용할 수 없어 현재 화면에서만 체크를 유지합니다.';return validChecks(memoryChecks.get(key)||[])}
+ try{
+  const raw=localStorage.getItem(key);let parsed=[];try{parsed=raw===null?[]:JSON.parse(raw)}catch{}
+  const checks=validChecks(parsed);
+  memoryChecks.set(key,Array.from(checks));checklistStorage.textContent='이 기기에 자동 저장됩니다.';return checks;
+ }catch{
+  checklistStorage.textContent='저장소를 사용할 수 없어 현재 화면에서만 체크를 유지합니다.';
+  return validChecks(memoryChecks.get(key)||[]);
+ }
+}
+function saveChecks(){
+ if(activeCheckKey===null)return;
+ const values=Array.from(activeChecks);memoryChecks.set(activeCheckKey,values);
+ try{
+  if(values.length)localStorage.setItem(activeCheckKey,JSON.stringify(values));
+  else localStorage.removeItem(activeCheckKey);
+  volatileKeys.delete(activeCheckKey);checklistStorage.textContent='이 기기에 자동 저장됩니다.';
+ }catch{volatileKeys.add(activeCheckKey);checklistStorage.textContent='저장소를 사용할 수 없어 현재 화면에서만 체크를 유지합니다.'}
+}
+function updateChecklist(){
+ for(const [id,input] of checkInputs)input.checked=activeChecks.has(id);
+ checklistCount.textContent=activeChecks.size+' / '+CHECK_IDS.size;
+ checklistProgress.max=CHECK_IDS.size;checklistProgress.value=activeChecks.size;
+ checklistReset.disabled=activeChecks.size===0;
+}
+function buildChecklist(){
+ checklistItems.replaceChildren();checkInputs=new Map();
+ for(const group of CHECK_GROUPS){
+  const section=node('section','check-group');section.append(node('h3','',group.title));
+  for(const [id,label] of group.items){
+   const row=node('label','check-row'),input=node('input');input.type='checkbox';input.checked=activeChecks.has(id);
+   input.addEventListener('change',()=>{if(input.checked)activeChecks.add(id);else activeChecks.delete(id);saveChecks();updateChecklist()});
+   checkInputs.set(id,input);row.append(input,node('span','',label));section.append(row);
+  }
+  checklistItems.append(section);
+ }
+ updateChecklist();
+}
+function openChecklist(home,trigger){
+ activeCheckKey=houseCheckKey(home);activeChecks=readChecks(activeCheckKey);checkTrigger=trigger;
+ document.getElementById('checklistHouse').textContent=home.name;buildChecklist();
+ document.body.classList.add('checklist-open');
+ if(typeof checklistDialog.showModal==='function'){if(!checklistDialog.open)checklistDialog.showModal()}
+ else{checklistDialog.classList.add('fallback-dialog');document.body.classList.add('checklist-fallback');checklistDialog.setAttribute('open','')}
+ checklistItems.scrollTop=0;document.getElementById('checklistClose').focus({preventScroll:true});
+}
+function finishChecklistClose(){
+ document.body.classList.remove('checklist-open','checklist-fallback');
+ checklistDialog.classList.remove('fallback-dialog');activeCheckKey=null;
+ if(checkTrigger){checkTrigger.focus({preventScroll:true});checkTrigger=null}
+}
+function closeChecklist(){
+ if(typeof checklistDialog.close==='function'&&checklistDialog.open)checklistDialog.close();
+ else{checklistDialog.removeAttribute('open');finishChecklistClose()}
+}
+checklistDialog.addEventListener('close',finishChecklistClose);
+checklistDialog.addEventListener('cancel',e=>{e.preventDefault();closeChecklist()});
+checklistDialog.addEventListener('click',e=>{if(e.target===checklistDialog)closeChecklist()});
+document.getElementById('checklistClose').addEventListener('click',closeChecklist);
+checklistReset.addEventListener('click',()=>{if(activeCheckKey===null)return;activeChecks.clear();saveChecks();updateChecklist()});
+window.addEventListener('storage',e=>{if(activeCheckKey!==null&&(e.key===activeCheckKey||e.key===null)){activeChecks=readChecks(activeCheckKey);updateChecklist()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&checklistDialog.classList.contains('fallback-dialog'))closeChecklist()});
+
 houses.forEach(h=>{
- const article=node('article','house'),preview=link(h.model,'preview','');preview.setAttribute('aria-label',h.name+' 3D 모델 열기');
+ const article=node('article','house'),previewFrame=node('div','preview-frame'),preview=link(h.model,'preview','');preview.setAttribute('aria-label',h.name+' 3D 모델 열기');
  const image=node('img');image.src=h.preview;image.alt=h.name+' 3D 전체 조망';preview.append(image);
+ const checkButton=node('button','checklist-trigger');checkButton.type='button';checkButton.title='집 볼 때 체크할 것';checkButton.setAttribute('aria-label',h.name+' 집 볼 때 체크할 것');checkButton.setAttribute('aria-haspopup','dialog');
+ const glyph=node('span','checklist-glyph');glyph.setAttribute('aria-hidden','true');glyph.append(node('i'),node('i'),node('i'));checkButton.append(glyph);
+ checkButton.addEventListener('click',()=>openChecklist(h,checkButton));previewFrame.append(preview,checkButton);
  const body=node('div','body');body.append(node('h2','',h.name),node('p','description',h.description));
  const actions=node('div','actions'),listing=link(h.listing,'action secondary','',true);
  const naverIcon=node('span','naver-icon','N');naverIcon.setAttribute('aria-hidden','true');
  listing.append(naverIcon,node('span','action-label','네이버 매물 ↗'));
  actions.append(link(h.model,'action primary','3D 모델 보기 →'),listing);
- body.append(actions);article.append(preview,body);root.append(article);
+ body.append(actions);article.append(previewFrame,body);root.append(article);
 });
 if(!houses.length)root.append(node('div','empty','등록된 집이 없습니다.'));
 </script>
