@@ -45,9 +45,9 @@ body.checklist-open{overflow:hidden}
 .visit-dialog::backdrop{background:rgba(27,37,33,.54);backdrop-filter:blur(2px)}
 .visit-dialog.fallback-dialog{position:fixed;inset:0;z-index:1001}
 body.checklist-fallback::before{content:"";position:fixed;inset:0;background:#1b25228a;z-index:1000}
-.checklist-header{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 15px 10px;border-bottom:1px solid #e9ede7;background:#fbfdf9}
-.checklist-title{min-width:0;margin:0!important;font-size:17px;line-height:1.35;letter-spacing:-.45px;text-align:left;color:#294d40;font-weight:800;word-break:keep-all}
-.checklist-header-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.checklist-header{flex:0 0 auto;display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,max-content) minmax(100px,1fr);align-items:center;gap:4px;padding:14px 15px 10px;border-bottom:1px solid #e9ede7;background:#fbfdf9}
+.checklist-title{grid-column:2;justify-self:center;min-width:0;margin:0!important;font-size:17px;line-height:1.35;letter-spacing:-.45px;text-align:center;color:#294d40;font-weight:800;word-break:keep-all}
+.checklist-header-actions{grid-column:3;justify-self:end;display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .checklist-btn,.checklist-close{height:34px;border:1px solid #d9e2d8;border-radius:8px;background:#fff;color:#365749;font-family:inherit;font-size:12px;font-weight:700;padding:0 10px;cursor:pointer;touch-action:manipulation}
 .checklist-btn:hover,.checklist-close:hover{background:#edf2ed}
 .checklist-btn:disabled{opacity:.48;cursor:default}
@@ -64,7 +64,14 @@ body.checklist-fallback::before{content:"";position:fixed;inset:0;background:#1b
 .checklist-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 15px 16px;background:#f5f7f3;scrollbar-width:thin}
 .check-group{border:1px solid #e0e6de;border-radius:11px;background:#fff;margin:0 0 10px;overflow:hidden}
 .check-group:last-child{margin-bottom:0}
-.check-group h3{font-size:13px;font-weight:800;letter-spacing:-.15px;line-height:1.4;color:#304c45;background:#eaf1e9;padding:9px 11px;margin:0}
+.check-group h3{margin:0;font:inherit}
+.check-group-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:45px;border:0;background:#eaf1e9;color:#304c45;padding:7px 11px;font-family:inherit;font-size:13px;font-weight:800;line-height:1.4;text-align:left;letter-spacing:-.15px;cursor:pointer;touch-action:manipulation}
+.check-group-toggle:hover{background:#e3ece2}
+.check-group-toggle:focus-visible{outline:2px solid #6e9b7f;outline-offset:-3px}
+.group-chevron{flex:0 0 31px;width:31px;height:31px;display:grid;place-items:center;border:1px solid #d3dfd3;border-radius:8px;background:#fff;color:#365749}
+.group-chevron::before{content:"";display:block;width:12px;height:8px;background:currentColor;clip-path:polygon(0 0,50% 64%,100% 0,100% 34%,50% 100%,0 34%);transform:rotate(180deg)}
+.check-group-toggle[aria-expanded="false"] .group-chevron::before{transform:none}
+.check-group-items[hidden]{display:none!important}
 .check-row{display:flex;align-items:center;gap:10px;min-height:43px;padding:9px 11px;cursor:pointer;border-bottom:1px solid #edf0eb;color:#2f4037;font-size:13px;line-height:1.45;touch-action:manipulation}
 .check-row:last-child{border-bottom:0}
 .check-row input{margin:0;flex:0 0 19px;width:19px;height:19px;accent-color:#3d6754;cursor:pointer}
@@ -73,7 +80,7 @@ body.checklist-fallback::before{content:"";position:fixed;inset:0;background:#1b
 @supports selector(:has(*)){.check-row:has(input:checked){background:#f6faf4}}
 .check-row:focus-within{outline:2px solid #88a895;outline-offset:-2px}
 .checklist-footer{flex:0 0 auto;padding:9px 15px max(9px,env(safe-area-inset-bottom));border-top:1px solid #e5ebe3;color:#68796d;font-size:11px;text-align:center;background:#fff}
-@media(max-width:375px){.visit-dialog{width:calc(100% - 18px)}.checklist-header{padding:11px}.checklist-title{font-size:15px}.checklist-header-actions{gap:5px}.checklist-btn{padding:0 8px}.checklist-meta,.checklist-scroll{padding-left:11px;padding-right:11px}.check-row{font-size:12.5px;gap:8px}}
+@media(max-width:375px){.visit-dialog{width:calc(100% - 18px)}.checklist-header{padding:11px 8px;grid-template-columns:minmax(88px,1fr) minmax(0,max-content) minmax(88px,1fr)}.checklist-title{font-size:14px}.checklist-header-actions{gap:5px}.checklist-btn{padding:0 5px;font-size:11px}.checklist-meta,.checklist-scroll{padding-left:11px;padding-right:11px}.check-row{font-size:12.5px;gap:8px}}
 
 </style>
 </head>
@@ -83,7 +90,7 @@ body.checklist-fallback::before{content:"";position:fixed;inset:0;background:#1b
 
 <dialog id="visitChecklist" class="visit-dialog" aria-labelledby="visitChecklistTitle" aria-describedby="checklistHint">
  <div class="checklist-header">
-  <h2 id="visitChecklistTitle" class="checklist-title">집 볼 때 체크할 것</h2>
+  <h2 id="visitChecklistTitle" class="checklist-title">이사 체크 리스트</h2>
   <div class="checklist-header-actions"><button type="button" id="checklistReset" class="checklist-btn" aria-label="현재 집 체크리스트 초기화">초기화</button><button type="button" id="checklistClose" class="checklist-close" aria-label="체크리스트 닫기" title="닫기">×</button></div>
  </div>
  <div class="checklist-meta">
@@ -194,11 +201,16 @@ function updateChecklist(){
 function buildChecklist(){
  checklistItems.replaceChildren();checkInputs=new Map();
  for(const group of CHECK_GROUPS){
-  const section=node('section','check-group');section.append(node('h3','',group.title));
+  const section=node('section','check-group'),heading=node('h3'),toggle=node('button','check-group-toggle'),items=node('div','check-group-items');
+  const groupId='check-group-'+group.items[0][0];items.id=groupId;items.hidden=false;
+  toggle.type='button';toggle.setAttribute('aria-expanded','true');toggle.setAttribute('aria-controls',groupId);
+  const chevron=node('span','group-chevron');chevron.setAttribute('aria-hidden','true');toggle.append(node('span','check-group-title',group.title),chevron);
+  toggle.addEventListener('click',()=>{const expanded=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!expanded));items.hidden=expanded});
+  heading.append(toggle);section.append(heading,items);
   for(const [id,label] of group.items){
    const row=node('label','check-row'),input=node('input');input.type='checkbox';input.checked=activeChecks.has(id);
    input.addEventListener('change',()=>{if(input.checked)activeChecks.add(id);else activeChecks.delete(id);saveChecks();updateChecklist()});
-   checkInputs.set(id,input);row.append(input,node('span','',label));section.append(row);
+   checkInputs.set(id,input);row.append(input,node('span','',label));items.append(row);
   }
   checklistItems.append(section);
  }
@@ -232,7 +244,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&checklistDialog.cla
 houses.forEach(h=>{
  const article=node('article','house'),previewFrame=node('div','preview-frame'),preview=link(h.model,'preview','');preview.setAttribute('aria-label',h.name+' 3D 모델 열기');
  const image=node('img');image.src=h.preview;image.alt=h.name+' 3D 전체 조망';preview.append(image);
- const checkButton=node('button','checklist-trigger');checkButton.type='button';checkButton.title='집 볼 때 체크할 것';checkButton.setAttribute('aria-label',h.name+' 집 볼 때 체크할 것');checkButton.setAttribute('aria-haspopup','dialog');
+ const checkButton=node('button','checklist-trigger');checkButton.type='button';checkButton.title='이사 체크 리스트';checkButton.setAttribute('aria-label',h.name+' 이사 체크 리스트');checkButton.setAttribute('aria-haspopup','dialog');
  const glyph=node('span','checklist-glyph');glyph.setAttribute('aria-hidden','true');glyph.append(node('i'),node('i'),node('i'));checkButton.append(glyph);
  checkButton.addEventListener('click',()=>openChecklist(h,checkButton));previewFrame.append(preview,checkButton);
  const body=node('div','body');body.append(node('h2','',h.name),node('p','description',h.description));
